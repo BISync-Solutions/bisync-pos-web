@@ -2,6 +2,7 @@
 import BrandLogo from './BrandLogo.astro';
 import { Download, Menu, X, ArrowRight } from 'lucide-astro';
 import { downloadUrl } from '../config/download';
+import { FEATURES } from '../config/features';
 ---
 
 <header class="sticky top-0 z-40 w-full glass-card border-b border-white/5 transition-colors">
@@ -30,12 +31,14 @@ import { downloadUrl } from '../config/download';
         >
           Capacidades
         </a>
-        <a
-          href="#planes"
-          class="text-sm font-medium text-gray-300 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-cobalt rounded-md px-2 py-1"
-        >
-          Planes
-        </a>
+        {FEATURES.showPricing && (
+          <a
+            href="#planes"
+            class="text-sm font-medium text-gray-300 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-cobalt rounded-md px-2 py-1"
+          >
+            Planes
+          </a>
+        )}
         <a
           href="#contacto"
           class="text-sm font-medium text-gray-300 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-cobalt rounded-md px-2 py-1"
@@ -105,12 +108,14 @@ import { downloadUrl } from '../config/download';
       >
         Capacidades
       </a>
-      <a
-        href="#planes"
-        class="mobile-nav-link text-base font-medium text-gray-200 hover:text-white px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
-      >
-        Planes
-      </a>
+      {FEATURES.showPricing && (
+        <a
+          href="#planes"
+          class="mobile-nav-link text-base font-medium text-gray-200 hover:text-white px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"
+        >
+          Planes
+        </a>
+      )}
       <a
         href="#contacto"
         class="mobile-nav-link text-base font-medium text-gray-200 hover:text-white px-3 py-2 rounded-lg hover:bg-white/5 transition-colors"

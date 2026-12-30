@@ -1,5 +1,6 @@
 ---
 import { Send, CheckCircle2, AlertCircle, Sparkles, Shield, Clock } from 'lucide-astro';
+import { FEATURES } from '../config/features';
 
 // URL del Webhook de Google Apps Script:
 const GOOGLE_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxg98x82iq-Ih9vZPJE9BCW-gIRnGCl9ytPM0JgZz6Ld-LPfGKo6fASU8r_w2CuIZ3aUg/exec";
@@ -20,7 +21,9 @@ const GOOGLE_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxg98
         Solicita tu Licencia o Contáctanos
       </h2>
       <p class="text-base sm:text-lg text-gray-400 mt-4 leading-relaxed max-w-2xl mx-auto text-balance">
-        Déjanos tus datos de contacto y el plan de tu interés. Te responderemos personalmente con la cotización y activación de tu licencia anual.
+        {FEATURES.showPricing
+          ? 'Déjanos tus datos de contacto y el plan de tu interés. Te responderemos personalmente con la cotización y activación de tu licencia anual.'
+          : 'Déjanos tus datos de contacto y el motivo de tu consulta. Te responderemos personalmente para ayudarte con la implementación y licenciamiento de BISync POS.'}
       </p>
     </div>
 
@@ -93,10 +96,10 @@ const GOOGLE_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxg98
           </div>
         </div>
 
-        <!-- Plan de Interés -->
+        <!-- Tipo de Consulta -->
         <div>
           <label for="lead-plan" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">
-            Plan o Tipo de Consulta <span class="text-emerald">*</span>
+            {FEATURES.showPricing ? 'Plan o Tipo de Consulta' : 'Tipo de Consulta'} <span class="text-emerald">*</span>
           </label>
           <div class="relative">
             <select
@@ -105,15 +108,34 @@ const GOOGLE_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxg98
               required
               class="w-full px-4 py-3.5 rounded-xl bg-darkbase-surface/80 border border-white/10 text-white text-sm focus:outline-none focus:border-cobalt focus:ring-1 focus:ring-cobalt transition-colors appearance-none cursor-pointer"
             >
-              <option value="Comercio Pro (Licencia Anual $348/año)" class="bg-darkbase text-white">
-                Comercio Pro — Licencia Anual ($29/mes · $348/año por caja)
-              </option>
-              <option value="Multi-Sucursal (Múltiples Cajas / Tiendas)" class="bg-darkbase text-white">
-                Multi-Sucursal — 2 o más cajas / Varias tiendas
-              </option>
-              <option value="Duda o Consulta General" class="bg-darkbase text-white">
-                Duda técnica / Consulta de compatibilidad de periféricos
-              </option>
+              {FEATURES.showPricing ? (
+                <>
+                  <option value="Comercio Pro (Licencia Anual $348/año)" class="bg-darkbase text-white">
+                    Comercio Pro — Licencia Anual ($29/mes · $348/año por caja)
+                  </option>
+                  <option value="Multi-Sucursal (Múltiples Cajas / Tiendas)" class="bg-darkbase text-white">
+                    Multi-Sucursal — 2 o más cajas / Varias tiendas
+                  </option>
+                  <option value="Duda o Consulta General" class="bg-darkbase text-white">
+                    Duda técnica / Consulta de compatibilidad de periféricos
+                  </option>
+                </>
+              ) : (
+                <>
+                  <option value="Solicitud de Licencia / Cotización" class="bg-darkbase text-white">
+                    Solicitud de Licencia / Cotización
+                  </option>
+                  <option value="Múltiples Cajas o Sucursales" class="bg-darkbase text-white">
+                    Implementación para múltiples cajas o sucursales
+                  </option>
+                  <option value="Duda técnica / Compatibilidad de periféricos" class="bg-darkbase text-white">
+                    Duda técnica / Consulta de compatibilidad de periféricos
+                  </option>
+                  <option value="Consulta General" class="bg-darkbase text-white">
+                    Consulta general
+                  </option>
+                </>
+              )}
             </select>
             <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
               <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">

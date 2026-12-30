@@ -2,6 +2,7 @@
 import BrandLogo from './BrandLogo.astro';
 import { Download, Github, Shield, Heart } from 'lucide-astro';
 import { downloadUrl } from '../config/download';
+import { FEATURES } from '../config/features';
 const githubRepoUrl = "https://github.com/BISync-Solutions/bisync-pos-web";
 const currentYear = new Date().getFullYear();
 ---
@@ -41,9 +42,11 @@ const currentYear = new Date().getFullYear();
           <li>
             <a href="#capacidades" class="hover:text-white transition-colors">Capacidades del Sistema</a>
           </li>
-          <li>
-            <a href="#planes" class="hover:text-white transition-colors">Planes y Precios</a>
-          </li>
+          {FEATURES.showPricing && (
+            <li>
+              <a href="#planes" class="hover:text-white transition-colors">Planes y Precios</a>
+            </li>
+          )}
           <li>
             <a href="#contacto" class="hover:text-white transition-colors">Contacto y Ventas</a>
           </li>
